@@ -3,7 +3,7 @@
  * Snow and Garland — Russian translation.
  *
  * @package SMF Snow and Garland
- * @version 1.4.2
+ * @version 1.4.3
  * @copyright Copyright (c) 2011-2026, digger
  * @link https://github.com/realdigger/SMF-Snow-And-Garland
  * @license BSD-3-Clause

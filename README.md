@@ -3,18 +3,18 @@
 [![SMF](https://img.shields.io/badge/SMF-2.0-blue.svg?style==flat)](https://simplemachines.org)
 [![SMF](https://img.shields.io/badge/SMF-2.1-blue.svg?style==flat)](https://simplemachines.org)
 [![Hooks](https://img.shields.io/badge/hooks%20only-✓-blue.svg?style==flat)]()
-[![license](https://img.shields.io/github/license/realdigger/SMF-Snow-And-Garland.svg)]()
+[![License: BSD 3-Clause](https://img.shields.io/badge/license-BSD%203--Clause-blue)](LICENSE)
 
 # Snow and Garland for SMF
 * **Author:** digger
-* **Package version:** 1.4.2
+* **Package version:** 1.4.3
 * **License:** [BSD 3-Clause](LICENSE)
 * **Compatible with:** SMF 2.0, SMF 2.1
 * **Hooks only:** Yes
 * **Languages:** English, Russian, Latin American Spanish
 
 ## Installation
-Install the `tar.gz` archive through the SMF Package Manager. Uninstall 1.4.1 before installing this version. Record your settings before removing a legacy version. Version 1.4.2 keeps settings on uninstall.
+Install the `SMF-` prefixed `tar.gz` or `.zip` archive through the SMF Package Manager. To upgrade, uninstall the previous version before installing this one. Record your settings before removing version 1.4.1 or earlier. Versions 1.4.2 and later keep settings on uninstall.
 
 Configure the effects under **Administration > Configuration > Modification Settings > Snow and Garland**.
 
@@ -46,7 +46,7 @@ Snow and Garland adds two independent effects to forum pages. On desktop, both a
 The snow effect uses the BSD-licensed [Snowstorm script](https://github.com/scottschiller/snowstorm/).
 
 ## Установка
-Установите архив `tar.gz` через менеджер пакетов SMF. Перед переходом с 1.4.1 удалите прежнюю версию. Запишите настройки перед удалением старой версии. Версия 1.4.2 сохраняет настройки при удалении.
+Установите архив `tar.gz` или `.zip` с префиксом `SMF-` через менеджер пакетов SMF. Перед обновлением удалите прежнюю версию. Если установлена версия 1.4.1 или старее, сначала запишите настройки. Начиная с 1.4.2 настройки сохраняются при удалении.
 
 Настройки доступны в разделе **Администрирование > Конфигурация > Настройки модификаций > Снег и гирлянда**.
 
@@ -78,4 +78,4 @@ The snow effect uses the BSD-licensed [Snowstorm script](https://github.com/scot
 
 Для снегопада используется [скрипт Snowstorm](https://github.com/scottschiller/snowstorm/) под лицензией BSD.
 
-![snow_and_garland](https://cloud.githubusercontent.com/assets/1187218/20356015/c0328fc0-ac3c-11e6-8860-315f3ebfee36.png)
+[![Snow and Garland preview](assets/snow-and-garland-preview.png)](https://cloud.githubusercontent.com/assets/1187218/20356015/c0328fc0-ac3c-11e6-8860-315f3ebfee36.png)
