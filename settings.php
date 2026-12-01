@@ -1,21 +1,20 @@
 <?php
 /**
+ * Snow and Garland — installation defaults.
+ *
  * @package SMF Snow and Garland
- * @author digger http://mysmf.ru
- * @copyright 2011-2016
- * @license BSD License
- * @version 1.3
+ * @version 1.4.2
+ * @copyright Copyright (c) 2011-2026, digger
+ * @link https://github.com/realdigger/SMF-Snow-And-Garland
+ * @license BSD-3-Clause
  */
 
-// If we have found SSI.php and we are outside of SMF, then we are running standalone.
-if (file_exists(dirname(__FILE__) . '/SSI.php') && !defined('SMF')) {
-    require_once(dirname(__FILE__) . '/SSI.php');
-} elseif (!defined('SMF')) // If we are outside SMF and can't find SSI.php, then throw an error
-{
-    die('<b>Error:</b> Cannot install - please verify you put this file in the same place as SMF\'s SSI.php.');
+if (!defined('SMF')) {
+    die;
 }
 
-// List settings here in the format: setting_key => default_value.  Escape any "s. (" => \")
+global $modSettings;
+
 $mod_settings = array(
     'SnowAndGarland_garland_enabled' => 1,
     'SnowAndGarland_garland_mobile_enabled' => 0,
@@ -38,9 +37,7 @@ $mod_settings = array(
     'SnowAndGarland_snow_zIndex' => 0,
 );
 
-// Update mod settings if applicable
-foreach ($mod_settings as $new_setting => $new_value) {
-    if (!isset($modSettings[$new_setting])) {
-        updateSettings(array($new_setting => $new_value));
-    }
+$missing = array_diff_key($mod_settings, $modSettings);
+if ($missing) {
+    updateSettings($missing);
 }

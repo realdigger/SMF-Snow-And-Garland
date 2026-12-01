@@ -1,10 +1,6 @@
 // Christmas Light Smashfest
 // Adapted from XLSF 2007 as originally used on http://schillmania.com/?theme=2007&christmas=1
 
-function _$(sID) {
-  return document.getElementById(sID);
-}
-
 var Y = {
  // shortcuts
  A: YAHOO.util.Anim,
@@ -15,7 +11,7 @@ var Y = {
  BG: YAHOO.util.BgPosAnim
 }
 
-function XLSF(oTarget,urlBase) {
+function XLSF(oTarget, urlBase, size, soundEnabled) {
   var writeDebug = soundManager._wD;
   var urlBase = (urlBase?urlBase:'lights/');
   writeDebug('XLSF()');
@@ -25,7 +21,7 @@ function XLSF(oTarget,urlBase) {
   var xlsf = self;
   var animDuration = 1;
   this.oFrag = document.createDocumentFragment();
-  this.oTarget = (oTarget?oTarget:document.documentElement);
+  this.oTarget = oTarget;
   this.oExplosionBox = document.createElement('div');
   this.oExplosionBox.className = 'xlsf-fragment-box';
   this.oExplosionFrag = document.createElement('div');
@@ -48,15 +44,7 @@ function XLSF(oTarget,urlBase) {
     var screenY = (document.documentElement.clientHeight||document.body.clientHeight||document.body.scrollHeight);
   }
 
-  this.lightClass = (screenX>1800?'small':'pico'); // kind of light to show (32px to 96px square)
-
-  if (window.location.href.match(/size=/i)) {
-    this.lightClass = window.location.href.substr(window.location.href.indexOf('size=')+5);
-  }
-
-  if (garlandSize) {
-        this.lightClass = garlandSize;
-  }
+  this.lightClass = size;
 
   this.lightXY = this.lightClasses[this.lightClass]; // shortcut to w/h
 
@@ -320,7 +308,7 @@ function XLSF(oTarget,urlBase) {
     this.smash = function(e) {
       if (self.broken) return false;
       self.broken = true;
-      if (soundManager && soundManager.ok()) {
+      if (soundEnabled && soundManager.ok()) {
         soundManager.play(self.soundID,{pan:self.pan});
         // soundManager.sounds[self.soundID].play({pan:self.pan});
         // if (self.bonusSound != null) window.setTimeout(self.smashBonus,1000);
@@ -348,7 +336,7 @@ function XLSF(oTarget,urlBase) {
     }
 
     this.init = function() {
-      self.o.className = 'xlsf-light '+this.sizeClass+' '+this.sClass;
+      self.o.className = 'xlsf-light '+this.sSizeClass+' '+this.sClass;
       self.o.style.left = self.x+'px';
       self.o.style.top = self.y+'px';
       self.o.style.width = self.w+'px';
@@ -429,7 +417,8 @@ function XLSF(oTarget,urlBase) {
   var i=0;
   var j=0;
 
-  _$('lights').style.display = 'block';
+  oTarget.style.height = Math.max(70, this.lightXY) + 'px';
+  oTarget.style.display = 'block';
 
   // start lights to the right of <h1>
   var offset = 0; // parseInt(document.getElementsByTagName('h1')[0].offsetWidth)+16;
@@ -446,16 +435,15 @@ function XLSF(oTarget,urlBase) {
 
 }
 
-var xlsf = null;
-var urlBase = null;
+function snowAndGarlandInit(lights, soundEnabled) {
+  if (!lights || lights.getAttribute('data-initialized') || navigator.userAgent.match(/msie 6/i)) {
+    return;
+  }
+  lights.setAttribute('data-initialized', 'true');
+  document.body.className += ' snow-and-garland-lit';
 
-function smashInit() {
-  if (navigator.userAgent.match(/msie 6/i)) {
-    return false;
+  var garland = new XLSF(lights, lights.getAttribute('data-url'), lights.getAttribute('data-size'), soundEnabled);
+  if (soundEnabled && soundManager.ok()) {
+    garland.initSounds();
   }
-  xlsf = new XLSF(document.getElementById('lights'),urlBase?urlBase:null);
-  if (_$('loading')) {
-    _$('loading').style.display = 'none';
-  }
-  xlsf.initSounds();
 }

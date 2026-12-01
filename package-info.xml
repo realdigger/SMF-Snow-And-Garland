@@ -5,23 +5,56 @@
     <id>digger:snow_and_garland</id>
     <name>Snow and Garland</name>
     <type>modification</type>
-    <version>1.4.1</version>
+    <version>1.4.2</version>
 
-    <install for="2.0 - 2.1.99">
-        <readme parsebbc="true">README.bbc</readme>
-        <require-dir name="Sources" destination="$boarddir"/>
-        <require-dir name="Themes" destination="$boarddir"/>
-        <database>hooks.php</database>
-        <database>settings.php</database>
+    <install for="2.0 - 2.0.99">
+        <readme parsebbc="true">readme.txt</readme>
+        <readme lang="russian" parsebbc="true">readme.russian.txt</readme>
+        <readme lang="russian-utf8" parsebbc="true">readme.russian-utf8.txt</readme>
+        <readme lang="spanish_latin" parsebbc="true">readme.spanish_latin.txt</readme>
+        <readme lang="spanish_latin-utf8" parsebbc="true">readme.spanish_latin-utf8.txt</readme>
+        <require-file name="Install/Common/Sources/Mod-SnowAndGarland.php" destination="$sourcedir"/>
+        <require-file name="Install/Common/Themes/default/SnowAndGarland.template.php" destination="$themedir"/>
+        <require-dir name="Install/Common/Themes/default/lights" destination="$themedir"/>
+        <require-file name="Install/Common/Themes/default/languages/SnowAndGarland/SnowAndGarland.english.php" destination="$languagedir/SnowAndGarland"/>
+        <require-file name="Install/SMF_2.0/Themes/default/languages/SnowAndGarland/SnowAndGarland.russian.php" destination="$languagedir/SnowAndGarland"/>
+        <require-file name="Install/SMF_2.0/Themes/default/languages/SnowAndGarland/SnowAndGarland.russian-utf8.php" destination="$languagedir/SnowAndGarland"/>
+        <require-file name="Install/SMF_2.0/Themes/default/languages/SnowAndGarland/SnowAndGarland.spanish_latin.php" destination="$languagedir/SnowAndGarland"/>
+        <require-file name="Install/SMF_2.0/Themes/default/languages/SnowAndGarland/SnowAndGarland.spanish_latin-utf8.php" destination="$languagedir/SnowAndGarland"/>
+        <code>settings.php</code>
+        <code>hooks.php</code>
         <redirect url="?action=admin;area=modsettings;sa=snow_and_garland" timeout="5000"/>
     </install>
 
-    <uninstall for="2.0 - 2.1.99">
+    <uninstall for="2.0 - 2.0.99">
+        <code>hooks.php</code>
         <remove-file name="$sourcedir/Mod-SnowAndGarland.php"/>
-        <remove-dir name="$themedir/lights"/>
-        <remove-dir name="$themedir/languages/SnowAndGarland"/>
         <remove-file name="$themedir/SnowAndGarland.template.php"/>
-        <database>hooks.php</database>
+        <remove-dir name="$languagedir/SnowAndGarland"/>
+        <remove-dir name="$themedir/lights"/>
+    </uninstall>
+
+    <install for="2.1 - 2.1.99">
+        <readme parsebbc="true">readme.txt</readme>
+        <readme lang="russian" parsebbc="true">readme.russian-utf8.txt</readme>
+        <readme lang="spanish_latin" parsebbc="true">readme.spanish_latin-utf8.txt</readme>
+        <require-file name="Install/Common/Sources/Mod-SnowAndGarland.php" destination="$sourcedir"/>
+        <require-file name="Install/Common/Themes/default/SnowAndGarland.template.php" destination="$themedir"/>
+        <require-dir name="Install/Common/Themes/default/lights" destination="$themedir"/>
+        <require-file name="Install/Common/Themes/default/languages/SnowAndGarland/SnowAndGarland.english.php" destination="$languagedir/SnowAndGarland"/>
+        <require-file name="Install/SMF_2.1/Themes/default/languages/SnowAndGarland/SnowAndGarland.russian.php" destination="$languagedir/SnowAndGarland"/>
+        <require-file name="Install/SMF_2.1/Themes/default/languages/SnowAndGarland/SnowAndGarland.spanish_latin.php" destination="$languagedir/SnowAndGarland"/>
+        <code>settings.php</code>
+        <code>hooks.php</code>
+        <redirect url="?action=admin;area=modsettings;sa=snow_and_garland" timeout="5000"/>
+    </install>
+
+    <uninstall for="2.1 - 2.1.99">
+        <code>hooks.php</code>
+        <remove-file name="$sourcedir/Mod-SnowAndGarland.php"/>
+        <remove-file name="$themedir/SnowAndGarland.template.php"/>
+        <remove-dir name="$languagedir/SnowAndGarland"/>
+        <remove-dir name="$themedir/lights"/>
     </uninstall>
 
 </package-info>

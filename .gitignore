@@ -1,2 +1,9 @@
 .idea/
 .gitignore
+/tests/
+/docs/
+/.agents/
+/.codex/
+/AGENTS.md
+/*.tar.gz
+/*.zip
